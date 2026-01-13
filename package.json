@@ -1,0 +1,42 @@
+{
+  "name": "@tellahq/workos-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for WorkOS User Management API",
+  "module": "src/index.ts",
+  "type": "module",
+  "bin": {
+    "workos-mcp": "src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "inspect": "npx @anthropic-ai/inspector bun run src/index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.23.0",
+    "zod": "^4.1.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tellahq/workos-mcp.git"
+  },
+  "homepage": "https://github.com/tellahq/workos-mcp#readme",
+  "author": "Tella <hello@tella.tv>",
+  "keywords": [
+    "mcp",
+    "workos",
+    "user-management",
+    "authentication",
+    "claude"
+  ],
+  "license": "MIT"
+}
