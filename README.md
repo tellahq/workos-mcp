@@ -14,7 +14,8 @@ Set environment variables:
 
 ```bash
 export WORKOS_API_KEY=sk_...
-export WORKOS_CLIENT_ID=project_...
+export WORKOS_CLIENT_ID=client_...
+export WORKOS_ENVIRONMENT_ID=environment_...  # Found in WorkOS Dashboard URL
 ```
 
 ## Usage
@@ -31,7 +32,8 @@ Add to your Claude Code MCP settings:
       "args": ["run", "/path/to/packages/mcps/workos/src/index.ts"],
       "env": {
         "WORKOS_API_KEY": "sk_...",
-        "WORKOS_CLIENT_ID": "project_..."
+        "WORKOS_CLIENT_ID": "client_...",
+        "WORKOS_ENVIRONMENT_ID": "environment_..."
       }
     }
   }

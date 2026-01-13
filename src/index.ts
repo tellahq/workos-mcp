@@ -8,6 +8,7 @@ const WORKOS_DASHBOARD_BASE = "https://dashboard.workos.com";
 
 const apiKey = process.env.WORKOS_API_KEY;
 const clientId = process.env.WORKOS_CLIENT_ID;
+const environmentId = process.env.WORKOS_ENVIRONMENT_ID;
 
 if (!apiKey) {
   console.error("WORKOS_API_KEY environment variable is required");
@@ -16,6 +17,11 @@ if (!apiKey) {
 
 if (!clientId) {
   console.error("WORKOS_CLIENT_ID environment variable is required");
+  process.exit(1);
+}
+
+if (!environmentId) {
+  console.error("WORKOS_ENVIRONMENT_ID environment variable is required");
   process.exit(1);
 }
 
@@ -581,8 +587,8 @@ server.tool(
     user_id: z.string().describe("The WorkOS user ID to impersonate"),
   },
   async ({ user_id }) => {
-    const impersonationUrl = `${WORKOS_DASHBOARD_BASE}/${clientId}/users/${user_id}?dialog=impersonate`;
-    const userDashboardUrl = `${WORKOS_DASHBOARD_BASE}/${clientId}/users/${user_id}`;
+    const impersonationUrl = `${WORKOS_DASHBOARD_BASE}/${environmentId}/users/${user_id}?dialog=impersonate`;
+    const userDashboardUrl = `${WORKOS_DASHBOARD_BASE}/${environmentId}/users/${user_id}`;
 
     return {
       content: [{
@@ -604,7 +610,7 @@ server.tool(
     user_id: z.string().describe("The WorkOS user ID"),
   },
   async ({ user_id }) => {
-    const url = `${WORKOS_DASHBOARD_BASE}/${clientId}/users/${user_id}`;
+    const url = `${WORKOS_DASHBOARD_BASE}/${environmentId}/users/${user_id}`;
 
     return {
       content: [{
