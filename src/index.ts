@@ -182,13 +182,15 @@ server.tool(
     before: z.string().optional().describe("Pagination cursor for previous page"),
     after: z.string().optional().describe("Pagination cursor for next page"),
     order: z.enum(["asc", "desc"]).optional().describe("Sort order by created_at"),
+    search: z.string().optional().describe("Searchable text matched against the organization name"),
   },
-  async ({ limit, before, after, order }) => {
+  async ({ limit, before, after, order, search }) => {
     const params = new URLSearchParams();
     if (limit) params.set("limit", limit.toString());
     if (before) params.set("before", before);
     if (after) params.set("after", after);
     if (order) params.set("order", order);
+    if (search) params.set("search", search);
 
     const query = params.toString();
     const result = await workosRequest("GET", `/organizations${query ? `?${query}` : ""}`);
